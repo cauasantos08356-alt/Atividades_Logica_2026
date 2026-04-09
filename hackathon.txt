@@ -1,0 +1,70 @@
+﻿Console.OutputEncoding = System.Text.Encoding.UTF8;
+{
+    Random rand = new Random();
+
+    Console.WriteLine("🤡 Palhaço: Vamos deixar que os deuses da sorte decidam!");
+    Console.WriteLine("Se o seu dado for maior que o meu, você estará livre.");
+
+    Console.WriteLine("\nPressione qualquer tecla para rolar o dado...");
+    Console.ReadKey();
+
+    int dadoJogador = rand.Next(1, 7);
+    int dadoPalhaco = rand.Next(1, 7);
+
+    Console.WriteLine($"\n🎲 Seu dado: {dadoJogador}");
+    Console.WriteLine($"🎲 Dado do Palhaço: {dadoPalhaco}");
+
+    if (dadoJogador > dadoPalhaco)
+    {
+        Console.WriteLine("🎉 Você venceu!");
+    }
+    else if (dadoJogador < dadoPalhaco)
+    {
+        Console.WriteLine("🤡 O palhaço venceu!");
+    }
+    else
+    {
+        Console.WriteLine("⚖️ Empate!");
+    }
+
+    Console.ReadKey();
+}
+//Declaração de variável
+int escolhajogador = 0, pontuacao = 0, pontuacaopalhaco = 0, numeromortal = 0;
+
+Console.WriteLine("\"Estratégia? Sorte? Não, cavaleiro... o que temos aqui é puro instinto de sobrevivência\"," +
+    "\r\n ele sibila, inclinando-se sobre a mesa. \"Esqueça o que você sabe sobre jogos de tabuleiro. ⚔️ Este é um campo de batalha invisível." +
+    "\"\r\n\r\nEle aponta para os nove quadrados numerados com um dedo longo e trêmulo:" +
+    "\r\n\r\n\"Neste Campo Minado, as regras mudaram. Em um desses nove números, eu escondi uma 'surpresa'... um número envenenado que explode não a carne, mas a mente 🧠. Se você tocar na casa errada, o jogo termina antes mesmo de começar. O veneno vai paralisar seu coração🫀 e você será apenas mais uma estátua de carne no meu jardim." +
+    "\"\r\n\r\nEle retira um relógio ⌚ de bolso quebrado e o coloca ao lado do tabuleiro. O tique-taque é irregular, como um coração falhando." +
+    "\r\n\r\nExistem nove caminhos para sair desta tenda... mas em um deles, eu coloquei uma armadilha. Escolha uma trilha e reze para que não seja a última que seus pés tocarão." +
+    "\r\n\r\nEscolha um número de 1 à 6: ");
+
+Console.WriteLine("1 | 2 | 3 " +
+    "\r\n-----------" +
+    "\r\n 4 | 5 | 6 ");
+
+int.TryParse(Console.ReadLine(), out escolhajogador);
+Console.WriteLine($"\r\nO número que você escolheu foi: {escolhajogador}. ");
+Random escolha = new Random();
+numeromortal = escolha.Next(1, 6);
+
+if (escolhajogador == numeromortal) //Perde
+{
+    pontuacaopalhaco += 1;
+    Console.WriteLine($"Fracasso...Você perdeu‼️❌\r\nA escolha do palhaço foi {numeromortal} e a sua foi {escolhajogador}" +
+        $"\r\n\r\nO palhaço para de rir instantaneamente. Seus olhos negros brilham e ele sussurra com um sorriso estático" +
+        $"\r\n\r\n\"Número errado, pequeno cavaleiro... O veneno agora é parte de você. Bem-vindo à minha coleção eterna!\"" +
+        $"\r\n\r\nSua visão escurece. O circo venceu. ");
+
+}
+else
+    if (escolhajogador != numeromortal) //Ganha
+    {
+        pontuacao += 1;
+        Console.WriteLine($"\r\n\r\nConquista! Você Ganhou🎖️✨\r\nSua pontuação é {pontuacao} e a do palhaço é {pontuacaopalhaco} " +
+            $"\nSua escolha foi {escolhajogador} e a do palhaço foi {numeromortal}" +
+            $"\r\n\r\nO palhaço recua um passo, o sorriso vacilando enquanto ele range os dentes amarelados. Com um gesto ríspido, ele aponta para a saída da tenda" +
+            $"\r\n\r\n\"Sorte... ou o destino protegendo um tolo. Vá embora antes que eu mude as regras, cavaleiro. O mundo lá fora ainda não terminou com você!\"" +
+            $"\r\n\r\nVocê sai para o ar fresco da noite, mas a risada dele ainda ecoa em sua mente.");
+    }

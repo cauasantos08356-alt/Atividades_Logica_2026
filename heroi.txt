@@ -1,0 +1,94 @@
+﻿using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Entrada de dados
+        Console.Write("Nome do Herói: ");
+        string nome = Console.ReadLine();
+
+        Console.Write("Classe do Herói (Mago, Clérigo, Guerreiro, Druida, Anão, Elfo ou Troll): ");
+        string classe = Console.ReadLine();
+
+        Console.Write("Nível: ");
+        int nivel;
+        int.TryParse(Console.ReadLine(), out nivel);
+
+        Console.Write("Pontos de Vida (HP): ");
+        double hp;
+        double.TryParse(Console.ReadLine(), out hp);
+
+        Console.Write("Pontos de Magia (Mana): ");
+        int mana;
+        int.TryParse(Console.ReadLine(), out mana);
+
+        Console.Write("Ouro na mochila: ");
+        double ouro;
+        double.TryParse(Console.ReadLine(), out ouro);
+
+        Console.WriteLine("\n=== Avaliação da Guilda ===");
+
+        // Regra da raça inimiga
+        if (classe != "Troll" && !(nivel < 5))
+        {
+            Console.WriteLine("Herói aceito na guilda!");
+
+            // Cálculo do Poder Base
+            double poderBase = (nivel * 10) + (hp / 2) - 5;
+            Console.WriteLine("Poder Base: " + poderBase);
+
+            // Regra do Dano Crítico
+            if (poderBase % 2 == 0)
+            {
+                Console.WriteLine("⚔️ Ataque Crítico desbloqueado!");
+            }
+
+            bool podeAtacar = false;
+
+            // Regra da Magia
+            if (classe == "Mago" || classe == "Druida" || classe == "Clérigo")
+            {
+                if (mana >= 30 && nivel <= 100)
+                {
+                    Console.WriteLine("✨ O herói usa magia contra o dragão!");
+                    podeAtacar = true;
+                }
+                else
+                {
+                    Console.WriteLine("🪵 O cajado falhou! Mana insuficiente.");
+                }
+            }
+            // Regra do Ataque Físico
+            else if (classe == "Guerreiro" || classe == "Anão" || classe == "Elfo")
+            {
+                if (hp > 20 && poderBase > 50)
+                {
+                    Console.WriteLine("🗡️ O herói ataca o dragão fisicamente!");
+                    podeAtacar = true;
+                }
+            }
+
+            // Suborno ao Dragão
+            if (!podeAtacar)
+            {
+                Console.WriteLine("O herói não conseguiu atacar... tentando subornar o dragão.");
+
+                if (ouro > 1000 || classe == "Anão")
+                {
+                    Console.WriteLine("💰 O dragão aceita o suborno! O herói escapou!");
+                }
+                else
+                {
+                    Console.WriteLine("🔥 O suborno falhou... o herói virou churrasco!");
+                }
+            }
+        }
+        else
+        {
+            Console.WriteLine("🚫 Troll detectado ou nível muito baixo. Expulso da guilda!");
+        }
+
+        Console.WriteLine("\nFim da avaliação.");
+    }
+}

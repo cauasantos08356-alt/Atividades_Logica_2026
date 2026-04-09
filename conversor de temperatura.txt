@@ -1,0 +1,89 @@
+﻿using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+        bool continuar = true;
+
+        while (continuar)
+        {
+            Console.Clear();
+
+            Console.WriteLine("🌡️ ===== CONVERSOR UNIVERSAL DE TEMPERATURA ===== 🌡️\n");
+
+            Console.WriteLine("1 - Celsius → Fahrenheit");
+            Console.WriteLine("2 - Fahrenheit → Celsius");
+            Console.WriteLine("3 - Kelvin → Celsius");
+            Console.WriteLine("4 - Kelvin → Fahrenheit");
+            Console.WriteLine("5 - Celsius → Kelvin");
+            Console.WriteLine("6 - Fahrenheit → Kelvin");
+            Console.Write("\nDigite a opção desejada: ");
+
+            // Garante que opcao nunca seja null
+            string opcao = Console.ReadLine() ?? "";
+
+            Console.Write("\nDigite a temperatura: ");
+
+            if (float.TryParse(Console.ReadLine(), out float valor))
+            {
+                float resultado;
+
+                switch (opcao)
+                {
+                    case "1":
+                        resultado = valor * 9 / 5 + 32;
+                        Console.WriteLine($"\nResultado: {resultado:F2} °F");
+                        break;
+
+                    case "2":
+                        resultado = (valor - 32) * 5 / 9;
+                        Console.WriteLine($"\nResultado: {resultado:F2} °C");
+                        break;
+
+                    case "3":
+                        resultado = valor - 273.15f;
+                        Console.WriteLine($"\nResultado: {resultado:F2} °C");
+                        break;
+
+                    case "4":
+                        resultado = (valor - 273.15f) * 9 / 5 + 32;
+                        Console.WriteLine($"\nResultado: {resultado:F2} °F");
+                        break;
+
+                    case "5":
+                        resultado = valor + 273.15f;
+                        Console.WriteLine($"\nResultado: {resultado:F2} K");
+                        break;
+
+                    case "6":
+                        resultado = (valor - 32) * 5 / 9 + 273.15f;
+                        Console.WriteLine($"\nResultado: {resultado:F2} K");
+                        break;
+
+                    default:
+                        Console.WriteLine("\nOpção inválida!");
+                        break;
+                }
+            }
+            else
+            {
+                Console.WriteLine("\nErro: Digite apenas números válidos!");
+            }
+
+            Console.WriteLine("\nDeseja fazer outra conversão? (s/n)");
+
+            // Garante que resposta nunca seja null
+            string resposta = Console.ReadLine()?.ToLower() ?? "n";
+
+            if (resposta != "s")
+            {
+                continuar = false;
+            }
+        } // fim do while
+
+        Console.WriteLine("\nPrograma encerrado.");
+    } // fim do Main
+} // fim da classe Program

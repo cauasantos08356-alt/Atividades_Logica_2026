@@ -1,0 +1,36 @@
+﻿// Nome: SEU NOME COMPLETO
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        for (int i = 1; i <= 10; i++)
+        {
+            Console.WriteLine("\n----------------------");
+            Console.WriteLine("Tabuada do " + i + ":");
+
+            for (int j = 1; j <= 10; j++)
+            {
+                Console.WriteLine(i + " x " + j + " = " + (i * j));
+            }
+        }
+    }
+}
+// Nome: CAUA
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Digite um número: ");
+        double numero = double.Parse(Console.ReadLine());
+
+        double raiz = Math.Sqrt(numero);
+
+        Console.WriteLine("A raiz quadrada é: " + raiz);
+    }
+}

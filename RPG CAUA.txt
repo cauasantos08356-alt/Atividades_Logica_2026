@@ -1,0 +1,48 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // 🧝 Nome do Herói
+        string nomeHeroi = "Arthos";
+
+        // ⚔️ Soma - Ataque Total
+        int ataqueBase = 40;
+        int bonusArma = 15;
+        int ataqueTotal = ataqueBase + bonusArma;
+
+        // 🩸 Subtração - Dano Sofrido pelo Inimigo
+        double vidaInimigo = 150.5;
+        double vidaRestante = vidaInimigo - 50.5;
+
+        // 💰 Multiplicação - Moedas de Ouro
+        float moedas = 75.5f;
+        var moedasFinais = moedas * 2; // uso do var
+
+        // ⭐ Divisão - Média de XP por nível
+        long xpTotal = 9000000000;
+        long mediaXpPorNivel = xpTotal / 2;
+
+        // ✅ Validação
+        bool entendiMateria = true;
+
+        // 📖 História Final
+        Console.WriteLine("=== 🏰 Relatório da Batalha ===\n");
+
+        Console.WriteLine($"O herói {nomeHeroi} entrou em batalha com um ataque base de {ataqueBase} e bônus de arma de {bonusArma}.");
+        Console.WriteLine($"Seu ataque total foi de {ataqueTotal} pontos! ⚔️");
+
+        Console.WriteLine($"\nO inimigo tinha {vidaInimigo} de vida e, após receber 50.5 de dano, ficou com {vidaRestante} de vida restante. 🩸");
+
+        Console.WriteLine($"\nApós vencer a batalha, {nomeHeroi} tinha {moedas} moedas e recebeu um bônus de vitória!");
+        Console.WriteLine($"Agora ele possui {moedasFinais} moedas de ouro. 💰");
+
+        Console.WriteLine($"\nCom um total impressionante de {xpTotal} XP, a média por nível ficou em {mediaXpPorNivel} XP. ⭐");
+
+        Console.WriteLine($"\nEntendi a matéria? {entendiMateria} 💡");
+
+        Console.WriteLine($"\n=== A jornada de {nomeHeroi} continua... ===");
+        Console.WriteLine("Arthos, um jovem guerreiro do reino de Eldoria, parte em missão para derrotar Mordrath, uma criatura antiga que despertou no Vale Sombrio e passou a ameaçar as vilas próximas; ao longo da jornada, ele enfrenta diversos inimigos, acumula moedas, ganha experiência e fortalece seus ataques até finalmente encarar o grande vilão em uma batalha intensa, conseguindo derrotá-lo e restaurar a paz no reino, embora saiba que novas ameaças ainda podem surgir e que sua jornada está apenas começando.");
+    }
+}
