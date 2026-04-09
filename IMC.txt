@@ -1,5 +1,3 @@
-﻿// Nome: SEU NOME COMPLETO
-
 using System;
 
 class Program
